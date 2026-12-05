@@ -4,7 +4,7 @@
 <body><header><div class="w"><a href="../"><img src="../mascot.svg" alt=""></a><a href="../"><b>Datria Maps</b></a></div></header>
 <main class="w"><nav class="lang"><a href="#id">Bahasa Indonesia</a> · <a href="../terms/">Terms of Service</a></nav>
 <h1>Datria Maps – Privacy Policy</h1>
-<p><em>Last updated: 27 November 2026</em></p>
+<p><em>Last updated: 5 December 2026</em></p>
 <p>Datria Maps ("the app") is developed and published by <strong>Damatria Developer</strong>, an individual developer. Contact: <strong>damatria.dev@gmail.com</strong>.</p>
 <h2>Summary</h2>
 <p class="ringkas">Datria Maps works offline and keeps your data <strong>on your device</strong>. There is no account, no advertising, no analytics, and no tracking. The developer never receives your points, photos, or location. Data leaves the device only when you choose to export or share it.</p>
@@ -17,6 +17,7 @@
 <tr><td>Camera and photos</td><td>Up to 4 photos per point, taken in the app or picked from the gallery, optionally stamped with coordinates. Photos may contain location metadata (EXIF). The camera is also used to scan QR codes and barcodes into form fields; scanning happens entirely on the device</td><td>On the device only</td></tr>
 <tr><td>Text and form content you enter (point notes, custom form fields including scanned QR/barcode values, signatures drawn in the app and form photos, categories, recorder name, project name, device code, and the name and logo you add to photo stamps)</td><td>Part of your field records, photo stamps, reports, and exports</td><td>On the device only</td></tr>
 <tr><td>Files you import (GeoPDF, GeoTIFF, JPG/PNG maps with world files, SHP, KML/KMZ, GeoJSON, CSV and Excel point lists, ZIP backups)</td><td>To display maps, extra layers, and targets, to add points, or to restore data. A copy of each imported map file is kept so it stays sharp when zoomed in</td><td>On the device only</td></tr>
+<tr><td>Location stored in photos you import (from the gallery or shared from other apps such as Datria GPS Camera)</td><td>To create points at the place each photo was taken. Android asks for the <strong>photo location</strong> permission (ACCESS_MEDIA_LOCATION) only when you import photos; the coordinates are read on the device and a smaller copy of each photo is kept with the point</td><td>On the device only</td></tr>
 <tr><td>Locations shared into the app from other apps (for example a place shared from Google Maps)</td><td>To pre-fill a new point with that location</td><td>On the device only</td></tr>
 <tr><td>Purchase status (Free or Pro)</td><td>To unlock Pro features. Purchases are handled by Google Play Billing under Google's own terms and privacy policy; the app only receives whether a purchase is active</td><td>On the device, and in your Google Play account</td></tr>
 </tbody></table>
@@ -24,11 +25,12 @@
 <p>The app makes no connection on its own except the ones listed here. Each shares your IP address and the requested content with that provider, under the provider's own privacy policy. None of them receives your GPS position, points, photos, or notes.</p>
 <ul>
 <li><strong>Basemap tiles.</strong> When the device is online and an online basemap is switched on, the app requests map tiles for the map area on screen from the map provider: <a href="https://openfreemap.org">OpenFreeMap</a> (vector street map, data © OpenStreetMap contributors), OpenStreetMap raster tiles. Esri World Imagery satellite imagery is currently switched off in the app; if it is turned on in a future version, tiles will be requested from Esri in the same way.</li>
-<li><strong>Custom basemaps you add.</strong> If you add your own XYZ or WMS map server in Layers, the app requests map tiles for the area on screen directly from the address you entered (some such servers use plain http://), and, if you tap download, stores them on the device. The address and any key inside it are saved on the device only (and in backups). The server you choose sees your IP address and the map area requested, and is not controlled by the developer.</li>
+<li><strong>Custom basemaps you add.</strong> If you add your own XYZ or WMS map server in Layers, the app requests map tiles for the area on screen directly from the address you entered (some such servers use plain http://), and, if you tap download, stores them on the device. The address and any key inside it are saved on the device only (and in your own backups). When you export a Data ZIP to share, keys in the address (such as <code>token=</code> or <code>key=</code>) are replaced with a placeholder. The server you choose sees your IP address and the map area requested, and is not controlled by the developer.</li>
+<li><strong>Elevation data (Pro).</strong> To show elevation, elevation profiles, and slope for points, tracks, lines, and areas, the app downloads elevation tiles from <a href="https://registry.opendata.aws/terrain-tiles/">Terrain Tiles on AWS</a> (Amazon S3; in Indonesia based on SRTM). The request contains only the tile covering the object (roughly 10 km wide), so AWS sees your IP address and that approximate area, not your exact points. Tiles are cached on the device; you can limit downloads to Wi-Fi and delete the cache in Settings.</li>
 <li><strong>Offline map download.</strong> When you tap <strong>Download area</strong>, the app downloads the street-map tiles for the area on screen from OpenFreeMap and stores them on the device.</li>
 <li><strong>Downloading a GeoPDF from a link.</strong> If you paste a link, the app downloads the file from that address (for example Google Drive or Dropbox).</li>
 <li><strong>Shared short links.</strong> If you share a shortened Google Maps link into the app (goo.gl or maps.app.goo.gl), the app follows that link once on Google's servers to read the coordinates it points to.</li>
-<li><strong>Checking for updates and purchases.</strong> The Google Play version checks purchases through Google Play Billing. The direct-download test version checks for a newer version on GitHub.</li>
+<li><strong>Checking purchases.</strong> The app checks purchases through Google Play Billing. Updates are delivered only through Google Play.</li>
 <li><strong>Checking the date.</strong> At most every few hours while online, the app asks damatria-apps.github.io (or Google Play if that fails) for the current date, so promotional dates such as the free launch period cannot be bypassed by changing the phone clock. Only an ordinary request is sent; no data from the app.</li>
 </ul>
 <h2>Sharing</h2>
@@ -47,7 +49,7 @@
 <p>Questions about this policy: <strong>damatria.dev@gmail.com</strong>.</p>
 
 <hr><div id="id" lang="id"><h1>Datria Maps – Kebijakan Privasi (Bahasa Indonesia)</h1>
-<p><em>Terakhir diperbarui: 27 November 2026</em></p>
+<p><em>Terakhir diperbarui: 5 Desember 2026</em></p>
 <p>Datria Maps ("aplikasi") dikembangkan dan diterbitkan oleh <strong>Damatria Developer</strong>, pengembang perorangan. Kontak: <strong>damatria.dev@gmail.com</strong>.</p>
 <p class="ringkas">Datria Maps bekerja tanpa sinyal dan menyimpan data Anda <strong>di HP Anda sendiri</strong>. Tidak ada akun, iklan, analitik, atau pelacakan. Pengembang tidak pernah menerima titik, foto, atau lokasi Anda. Data keluar dari HP hanya bila Anda sendiri mengekspor atau membagikannya.</p>
 <h2>Data yang dipakai aplikasi</h2>
@@ -56,6 +58,7 @@
 <li><strong>Lokasi saat rekam jalur di latar:</strong> hanya setelah Anda mengetuk <strong>Rekam jalur</strong>. Selama perekaman ada notifikasi, dan perekaman berhenti saat Anda menghentikannya.</li>
 <li><strong>Kamera dan foto:</strong> sampai 4 foto per titik, dari kamera atau galeri, bisa diberi cap koordinat. Foto bisa memuat metadata lokasi (EXIF). Kamera juga dipakai untuk memindai kode QR dan barcode ke isian formulir; pemindaian sepenuhnya di HP. Disimpan di HP.</li>
 <li><strong>Isian teks dan formulir</strong> (keterangan, formulir isian termasuk hasil pindai QR/barcode, tanda tangan yang digambar di aplikasi dan foto isian, kategori, nama petugas, nama proyek, kode HP, serta nama dan logo pada cap foto) <strong>dan berkas impor</strong> (GeoPDF, GeoTIFF, peta JPG/PNG dengan world file, SHP, KML/KMZ, GeoJSON, daftar titik CSV dan Excel, ZIP cadangan): disimpan di HP. Salinan berkas peta yang diimpor disimpan agar tetap tajam saat di-zoom.</li>
+<li><strong>Lokasi di foto yang Anda impor</strong> (dari galeri atau dibagikan dari aplikasi lain seperti Datria GPS Camera): untuk membuat titik di tempat foto diambil. Android meminta izin <strong>akses lokasi foto</strong> (ACCESS_MEDIA_LOCATION) hanya saat Anda mengimpor foto; koordinat dibaca di HP dan salinan foto yang lebih kecil disimpan bersama titik. Disimpan di HP.</li>
 <li><strong>Lokasi yang dibagikan dari aplikasi lain</strong> (misalnya tempat dari Google Maps): dipakai untuk mengisi formulir titik baru. Disimpan di HP.</li>
 <li><strong>Status pembelian (Free atau Pro):</strong> diproses Google Play Billing dengan ketentuan dan kebijakan privasi Google. Aplikasi hanya menerima status apakah pembelian aktif.</li>
 </ul>
@@ -63,11 +66,12 @@
 <p>Aplikasi tidak terhubung ke internet kecuali untuk hal berikut. Tiap koneksi mengirim alamat IP dan permintaan Anda ke penyedia tersebut sesuai kebijakan privasinya masing-masing. Tidak satu pun menerima posisi GPS, titik, foto, atau catatan Anda.</p>
 <ul>
 <li><strong>Ubin peta latar:</strong> saat HP online dan peta latar online dinyalakan, aplikasi meminta ubin peta untuk area yang tampil di layar dari <a href="https://openfreemap.org">OpenFreeMap</a> (peta jalan vektor, data © kontributor OpenStreetMap), ubin OpenStreetMap. Citra satelit Esri World Imagery saat ini dimatikan di aplikasi; bila dinyalakan lagi di versi mendatang, ubin diminta dari Esri dengan cara yang sama.</li>
-<li><strong>Peta dasar buatan Anda:</strong> bila Anda menambah server peta XYZ atau WMS sendiri di Lapisan, aplikasi meminta ubin peta untuk area di layar langsung ke alamat yang Anda isi (sebagian server memakai http:// biasa) dan, bila Anda mengetuk unduh, menyimpannya di HP. Alamat dan kunci di dalamnya hanya disimpan di HP (dan di cadangan). Server pilihan Anda melihat alamat IP dan area peta yang diminta, dan tidak dikendalikan pengembang.</li>
+<li><strong>Peta dasar buatan Anda:</strong> bila Anda menambah server peta XYZ atau WMS sendiri di Lapisan, aplikasi meminta ubin peta untuk area di layar langsung ke alamat yang Anda isi (sebagian server memakai http:// biasa) dan, bila Anda mengetuk unduh, menyimpannya di HP. Alamat dan kunci di dalamnya hanya disimpan di HP (dan di cadangan milik Anda). Saat Anda mengekspor Data ZIP untuk dibagikan, kunci di alamat (misalnya <code>token=</code> atau <code>key=</code>) diganti tanda pengisi. Server pilihan Anda melihat alamat IP dan area peta yang diminta, dan tidak dikendalikan pengembang.</li>
+<li><strong>Data ketinggian (Pro):</strong> untuk ketinggian, profil elevasi, dan kemiringan titik, jalur, garis, dan area, aplikasi mengunduh ubin ketinggian dari <a href="https://registry.opendata.aws/terrain-tiles/">Terrain Tiles on AWS</a> (Amazon S3; di Indonesia bersumber dari SRTM). Permintaan hanya berisi ubin yang mencakup objek (lebar sekitar 10 km), jadi AWS melihat alamat IP dan perkiraan area itu, bukan titik Anda yang tepat. Ubin disimpan di HP; unduhan bisa dibatasi Wi-Fi saja dan cache bisa dihapus di Pengaturan.</li>
 <li><strong>Unduh peta offline:</strong> saat Anda mengetuk <strong>Unduh area</strong>, ubin peta jalan untuk area di layar diunduh dari OpenFreeMap dan disimpan di HP.</li>
 <li><strong>Unduh GeoPDF dari link</strong> yang Anda tempel (misalnya Google Drive atau Dropbox).</li>
 <li><strong>Link pendek yang dibagikan:</strong> bila Anda membagikan link pendek Google Maps (goo.gl atau maps.app.goo.gl) ke aplikasi, aplikasi mengikuti link itu sekali di server Google untuk membaca koordinatnya.</li>
-<li><strong>Cek pembaruan dan pembelian:</strong> versi Google Play memeriksa pembelian lewat Google Play Billing. Versi uji unduhan langsung memeriksa versi terbaru di GitHub.</li>
+<li><strong>Cek pembelian:</strong> aplikasi memeriksa pembelian lewat Google Play Billing. Pembaruan hanya lewat Google Play.</li>
 <li><strong>Cek tanggal:</strong> paling sering beberapa jam sekali saat online, aplikasi menanyakan tanggal saat ini ke damatria-apps.github.io (atau Google Play bila gagal), supaya tanggal promo seperti masa peluncuran gratis tidak bisa diakali dengan mengubah jam HP. Hanya permintaan biasa yang dikirim, tanpa data dari aplikasi.</li>
 </ul>
 <h2>Berbagi</h2>
