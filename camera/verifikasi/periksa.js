@@ -22,6 +22,11 @@ function segmen(j){if(j.length<4||j[0]!==0xff||j[1]!==0xd8)throw new Error('not 
     const len=(j[p+2]<<8)|j[p+3];if(len<2||p+2+len>j.length)throw new Error('bad jpeg');out.push({m,s:p,e:p+2+len});p+=2+len}
   throw new Error('no scan')}
 async function sidikGambar(j){return hex(await sha(gabung(segmen(j).filter(x=>x.m!==0xe1).map(x=>j.subarray(x.s,x.e)))))}
+// v3: seluruh segmen selain APP1 EXIF PERTAMA (APP1 lain, mis. XMP, ikut di-hash)
+async function sidikGambar3(j){let lewat=false;const bagian=[];for(const x of segmen(j)){
+  if(x.m===0xe1&&!lewat&&x.e-x.s>=10&&String.fromCharCode(...j.subarray(x.s+4,x.s+8))==='Exif'&&j[x.s+8]===0){lewat=true;continue}
+  bagian.push(j.subarray(x.s,x.e))}
+  return hex(await sha(gabung(bagian)))}
 async function sidikScan(j){const sg=segmen(j),sos=sg[sg.length-1];const len=(j[sos.s+2]<<8)|j[sos.s+3];return hex(await sha(j.subarray(sos.s+2+len)))}
 // ---- EXIF ----
 function exif(j){const o={};try{const a=segmen(j).find(x=>x.m===0xe1&&String.fromCharCode(...j.subarray(x.s+4,x.s+8))==='Exif');if(!a)return o;
@@ -35,7 +40,7 @@ function exif(j){const o={};try{const a=segmen(j).find(x=>x.m===0xe1&&String.fro
   if(gp[2]&&gp[4]){let la=rat(gp[2],0)+rat(gp[2],1)/60+rat(gp[2],2)/3600,lo=rat(gp[4],0)+rat(gp[4],1)/60+rat(gp[4],2)/3600;
     if(txt(gp[1])==='S')la=-la;if(txt(gp[3])==='W')lo=-lo;o.lat=la;o.lon=lo}
   const jam=txt(ex[0x9003]),zona=txt(ex[0x9011]);
-  if(jam){const m=/^(\d+):(\d+):(\d+) (\d+):(\d+):(\d+)$/.exec(jam);if(m){const z=zona&&/^[+-]\d\d:\d\d$/.test(zona)?zona:null;
+  if(jam){const m=/^(\d+):(\d+):(\d+) (\d+):(\d+):(\d+)$/.exec(jam);if(m){const z=zona&&/^[+-]\d\d:\d\d$/.test(zona)?zona:(zona==='Z'?'+00:00':null);
     if(z){const sg=z[0]==='-'?-1:1;o.waktu=Date.UTC(+m[1],m[2]-1,+m[3],+m[4],+m[5],+m[6])-sg*((+z.slice(1,3))*60+(+z.slice(4,6)))*60000}
     else o.waktu=new Date(+m[1],m[2]-1,+m[3],+m[4],+m[5],+m[6]).getTime()}}
 }catch(e){}return o}
@@ -81,19 +86,20 @@ async function periksa(j,opsi){opsi=opsi||{};const akar=(opsi.akar||[]).map(b64)
   if(j.length<4||j[0]!==0xff||j[1]!==0xd8)return{status:'rusak'};
   const x=exif(j);let cat=null;try{if(x.uc&&x.uc.startsWith('{'))cat=JSON.parse(x.uc).dgc||null}catch(e){}
   if(!cat||!(cat.startsWith('DGC1.')||cat.startsWith('DGC2.')))return{status:'tanpa'};
-  const v2=cat.startsWith('DGC2.'),b=cat.split('.');if(b.length!==(v2?5:4))return{status:'diubah'};
+  if(cat.length>200000)return{status:'diubah'};const v2=cat.startsWith('DGC2.'),b=cat.split('.');if(b.length!==(v2?5:4))return{status:'diubah'};
   try{const payload=new TextDecoder().decode(b64u(b[1])),tt=b64u(b[2]),pubB=b64u(b[3]);
     const pub=await subtle.importKey('spki',pubB,{name:'ECDSA',namedCurve:'P-256'},false,['verify']);
     const ttOk=await subtle.verify({name:'ECDSA',hash:'SHA-256'},pub,derKeRaw(tt,32),new TextEncoder().encode(payload));
-    const p=JSON.parse(payload),ver=p.v||1;const gambarOk=p.h===(ver>=2?await sidikGambar(j):await sidikScan(j));
+    const p=JSON.parse(payload),ver=p.v||1;const gambarOk=p.h===(ver>=3?await sidikGambar3(j):ver>=2?await sidikGambar(j):await sidikScan(j));
     r.waktu=p.w;if(p.la!==undefined){r.lat=p.la;r.lon=p.lo}if(p.k)r.kode=p.k;if(p.fk)r.palsu=true;
     const exifOk=exifCocok(p,x);
     if(p.g&&p.w>0){r.jamGps=p.g;if(Math.abs(p.w-p.g)>120000)r.jamBeda=true}
     let bk={rantai:'tidak ada',chip:'none',app:null,boot:null,penuh:false};
-    if(v2&&b[4].length>0)bk=await bukti(b[4].split('~').map(b64u),pubB,akar,digestSah,p.g||p.w);
+    if(v2&&b[4].length>0){const bag=b[4].split('~');if(bag.length>6)bk={rantai:'gagal',chip:'none',app:null,boot:null,penuh:false};else bk=await bukti(bag.map(b64u),pubB,akar,digestSah,p.g||p.w)}
     r.rantai=bk.rantai;if(bk.rantai!=='tidak ada'){r.chip=bk.chip;if(bk.app)r.app=bk.app;if(bk.boot)r.boot=bk.boot}
     r.exifSama=exifOk;r.gambarSama=gambarOk;r.ttSah=ttOk;
-    r.status=!ttOk||!gambarOk||!exifOk?'diubah':(bk.penuh?'asli':'sah');
+    const ragu=!!p.fk||!!r.jamBeda; // lokasi palsu / jam HP jauh dari jam satelit: tidak boleh 'asli'
+    r.status=!ttOk||!gambarOk||!exifOk?'diubah':(bk.penuh&&!ragu?'asli':'sah');
   }catch(e){r.status='diubah'}
   return r}
 G.DatriaVerif={periksa};if(typeof module!=='undefined')module.exports=G.DatriaVerif;
