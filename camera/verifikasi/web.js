@@ -2,8 +2,8 @@
 const $=id=>document.getElementById(id),B=window.BHS_VERIF;
 // bahasa lain: kamus keputusan dari aplikasi + teks halaman; kunci yang kosong jatuh ke English
 for(const l in (window.BHS_VF_EKSTRA||{}))B[l]=Object.assign({},B.en,window.BHS_VF_EKSTRA[l],(window.BHS_WEB_EKSTRA||{})[l]);
-const NL=(navigator.language||'en').toLowerCase().split(/[-_]/)[0],bhs=B[NL==='in'?'id':NL]?(NL==='in'?'id':NL):'en',t=k=>(B[bhs][k]!==undefined?B[bhs][k]:(B.en[k]!==undefined?B.en[k]:k));
-document.documentElement.lang=bhs;document.documentElement.dir=bhs==='ar'?'rtl':'ltr';document.querySelectorAll('[data-t]').forEach(e=>e.textContent=t(e.dataset.t));
+const NLF=(navigator.language||'en').toLowerCase(),NL0=NLF.split(/[-_]/)[0],NL=(NL0==='zh'&&/hant|[-_](tw|hk|mo)\b/.test(NLF))?'zht':NL0,bhs=B[NL==='in'?'id':NL]?(NL==='in'?'id':NL):'en',t=k=>(B[bhs][k]!==undefined?B[bhs][k]:(B.en[k]!==undefined?B.en[k]:k));
+document.documentElement.lang=bhs==='zht'?'zh-Hant':bhs;document.documentElement.dir=bhs==='ar'?'rtl':'ltr';document.querySelectorAll('[data-t]').forEach(e=>e.textContent=t(e.dataset.t));
 const WARNA={asli:'#3f8f5f',diubah:'#c0392b',sah:'#c98a1b',tanpa:'#8a7f74',rusak:'#8a7f74'};
 const IKON={asli:'<path d="M5 12.5l4.5 4.5L19 7.5"/>',diubah:'<path d="M6.5 6.5l11 11M17.5 6.5l-11 11"/>',sah:'<path d="M12 6.5v7M12 17.4v.1"/>',tanpa:'<path d="M6.5 12h11"/>',rusak:'<path d="M9.5 9.2c0-1.5 1-2.4 2.5-2.4s2.5.9 2.5 2.2c0 2-2.5 2.1-2.5 4.2M12 17.3v.1"/>'};
 function tampil(st,r){r=r||{};const L=$('hasil');if(!WARNA[st])st='rusak';L.style.setProperty('--sc',WARNA[st]);
