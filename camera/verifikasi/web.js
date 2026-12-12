@@ -9,7 +9,7 @@ const IKON={asli:'<path d="M5 12.5l4.5 4.5L19 7.5"/>',diubah:'<path d="M6.5 6.5l
 function tampil(st,r){r=r||{};const L=$('hasil');if(!WARNA[st])st='rusak';L.style.setProperty('--sc',WARNA[st]);
   $('pkSegel').firstElementChild.innerHTML='<svg viewBox="0 0 24 24">'+IKON[st]+'</svg>';
   const T=k=>t('vf_'+st+'_'+k);let isi=T('a');
-  if(st==='sah'){const w=r.palsu?'palsu':r.jamBeda?'jam':!r.chip||r.chip==='none'?(r.rantai==='gagal'?'rantai':'none'):r.chip==='software'?'sw':r.boot==='bad'?'boot':r.app==='lain'?'app':'none';isi+=' '+t('vfWhy_'+w)}
+  if(st==='sah'){const w=r.palsu?'palsu':r.jamBeda?'jam':r.tanpaJamGps?'nogps':!r.chip||r.chip==='none'?(r.rantai==='gagal'?'rantai':'none'):r.chip==='software'?'sw':r.boot==='bad'?'boot':r.app==='lain'?'app':'none';isi+=' '+t('vfWhy_'+w)}
   $('pkJudul').textContent=T('t');$('pkIsi').textContent=isi;$('pkSaran').textContent=T('s');$('pkKapan').textContent=t('vfLblKapan')+' '+T('k');
   const meta=$('pkMeta');meta.textContent='';const cip=x=>{const e=document.createElement('span');e.textContent=x;meta.append(e)};
   if(st==='asli'||st==='sah'){if(typeof r.waktu==='number')cip(new Date(r.waktu).toLocaleString(navigator.language||'en-GB',{dateStyle:'medium',timeStyle:'short',timeZoneName:'short'}));if(typeof r.lat==='number'&&typeof r.lon==='number')cip(r.lat.toFixed(5)+', '+r.lon.toFixed(5));if(r.kode)cip(String(r.kode))}meta.hidden=!meta.childElementCount;
@@ -17,7 +17,7 @@ function tampil(st,r){r=r||{};const L=$('hasil');if(!WARNA[st])st='rusak';L.styl
   if(r.gambarSama!==undefined||r.ttSah!==undefined){const ok=r.gambarSama!==false&&r.ttSah!==false;baris('vfRIsi',ok?'vfVUtuh':'vfVBeda',ok?'ok':'bad')}
   if(r.exifSama!==undefined)baris('vfRLokWkt',r.exifSama?'vfVCocok':'vfVTdkCocok',r.exifSama?'ok':'bad');
   if(r.palsu)baris('vfRPalsu','vfVPalsu','warn');
-  if(r.jamGps)baris('vfRJam',r.jamBeda?'vfVJamBeda':'vfVJamOk',r.jamBeda?'warn':'ok');
+  if(r.jamGps)baris('vfRJam',r.jamBeda?'vfVJamBeda':'vfVJamOk',r.jamBeda?'warn':'ok');else if(r.tanpaJamGps)baris('vfRJam','vfVJamNoGps','warn');
   if(r.chip){const hw=r.chip==='strongbox'||r.chip==='hardware';baris('vfRChip',{strongbox:'vfVChipSb',hardware:'vfVChipHw',software:'vfVChipSw'}[r.chip]||'vfVChipNone',hw?'ok':'warn')}
   if(r.app)baris('vfRApp',r.app==='resmi'?'vfVAppOk':'vfVAppLain',r.app==='resmi'?'ok':'warn');
   if(r.boot)baris('vfRBoot',r.boot==='ok'?'vfVBootOk':'vfVBootNo',r.boot==='ok'?'ok':'warn');
@@ -26,7 +26,8 @@ function tampil(st,r){r=r||{};const L=$('hasil');if(!WARNA[st])st='rusak';L.styl
   pb.onclick=()=>{const b=pd.hidden;pd.hidden=!b;pb.setAttribute('aria-expanded',String(b));pb.firstElementChild.textContent=t(b?'vfBuktiTutup':'vfBukti')};
   L.hidden=false;L.scrollIntoView({block:'start'})}
 window.tampilHasil=tampil;
-async function proses(f){if(!f)return;let r;try{const u=new Uint8Array(await f.arrayBuffer());r=await DatriaVerif.periksa(u,{akar:window.AKAR_GOOGLE,digestSah:window.DIGEST_RESMI})}catch(e){r={status:'rusak'}}try{tampil(r.status,r)}catch(e){tampil('rusak',{})}}
+async function proses(f){if(!f)return;let r;if(f.size>40*1048576){try{tampil('rusak',{})}catch(e){}return} // audit R2b: batas 40 MB (sama dengan aplikasi) agar tab tidak kehabisan memori
+  try{const u=new Uint8Array(await f.arrayBuffer());r=await DatriaVerif.periksa(u,{akar:window.AKAR_GOOGLE,digestSah:window.DIGEST_RESMI})}catch(e){r={status:'rusak'}}try{tampil(r.status,r)}catch(e){tampil('rusak',{})}}
 const dz=$('drop'),inp=$('berkas');inp.onchange=()=>{proses(inp.files[0]);inp.value=''};
 ['dragenter','dragover'].forEach(n=>dz.addEventListener(n,e=>{e.preventDefault();dz.classList.add('seret')}));
 ['dragleave','drop'].forEach(n=>dz.addEventListener(n,e=>{e.preventDefault();dz.classList.remove('seret')}));

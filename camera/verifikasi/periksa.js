@@ -98,7 +98,8 @@ async function periksa(j,opsi){opsi=opsi||{};const akar=(opsi.akar||[]).map(b64)
     if(v2&&b[4].length>0){const bag=b[4].split('~');if(bag.length>6)bk={rantai:'gagal',chip:'none',app:null,boot:null,penuh:false};else bk=await bukti(bag.map(b64u),pubB,akar,digestSah,p.g||p.w)}
     r.rantai=bk.rantai;if(bk.rantai!=='tidak ada'){r.chip=bk.chip;if(bk.app)r.app=bk.app;if(bk.boot)r.boot=bk.boot}
     r.exifSama=exifOk;r.gambarSama=gambarOk;r.ttSah=ttOk;
-    const ragu=!!p.fk||!!r.jamBeda; // lokasi palsu / jam HP jauh dari jam satelit: tidak boleh 'asli'
+    if(!p.g||!(p.g>0))r.tanpaJamGps=true; // audit S1: tanpa jam satelit, jam HP tidak bisa diperiksa
+    const ragu=!!p.fk||!!r.jamBeda||!!r.tanpaJamGps; // lokasi palsu / jam HP jauh dari jam satelit / jam tak bisa dicek: tidak boleh 'asli'
     r.status=!ttOk||!gambarOk||!exifOk?'diubah':(bk.penuh&&!ragu?'asli':'sah');
   }catch(e){r.status='diubah'}
   return r}
