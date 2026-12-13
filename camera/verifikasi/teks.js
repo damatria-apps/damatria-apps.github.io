@@ -1,7 +1,7 @@
 // Teks layar "Periksa foto" (hasil verifikasi). Bahasa lain jatuh ke kamus lama / English sampai diterjemahkan.
 window.BHS_VERIF = {
   id: {
-    vfLblSaran:"Saran", vfBukti:"Lihat detail", vfBuktiTutup:"Sembunyikan detail", vfLblKapan:"Muncul pada:",
+    vfLblSaran:"Saran", vfBukti:"Lihat detail", vfBuktiTutup:"Sembunyikan detail", vfLblKapan:"Muncul pada:", vfJamAnda:"Jam di zona Anda:",
     vf_asli_t:"Asli", vf_asli_a:"Foto ini tidak terlihat diubah sejak diambil dengan aplikasi Datria GPS Camera resmi di HP yang tampak asli.",
     vf_asli_k:"foto baru yang dikirim sebagai berkas.", vf_asli_s:"Bila hal ini penting, tetap cocokkan dengan sumber lain.",
     vf_diubah_t:"Sudah diedit", vf_diubah_a:"Foto, lokasi, atau waktunya berbeda dari saat foto diambil.",
@@ -21,7 +21,7 @@ window.BHS_VERIF = {
     chkTipWa:"Tips: kirim foto lewat WhatsApp sebagai Dokumen, bukan sebagai foto biasa, agar tanda keaslian tidak hilang."
   },
   en: {
-    vfLblSaran:"Tip", vfBukti:"Show details", vfBuktiTutup:"Hide details", vfLblKapan:"Appears when:",
+    vfLblSaran:"Tip", vfBukti:"Show details", vfBuktiTutup:"Hide details", vfLblKapan:"Appears when:", vfJamAnda:"In your time zone:",
     vf_asli_t:"Original", vf_asli_a:"This photo does not look changed since it was taken with the official Datria GPS Camera app on a phone that looks genuine.",
     vf_asli_k:"a new photo sent as a file.", vf_asli_s:"If this matters, still check it against another source.",
     vf_diubah_t:"Edited", vf_diubah_a:"The photo, its location or its time differs from when the photo was taken.",

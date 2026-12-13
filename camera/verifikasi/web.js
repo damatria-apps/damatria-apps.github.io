@@ -12,7 +12,13 @@ function tampil(st,r){r=r||{};const L=$('hasil');if(!WARNA[st])st='rusak';L.styl
   if(st==='sah'){const w=r.palsu?'palsu':r.jamBeda?'jam':r.tanpaJamGps?'nogps':!r.chip||r.chip==='none'?(r.rantai==='gagal'?'rantai':'none'):r.chip==='software'?'sw':r.boot==='bad'?'boot':r.app==='lain'?'app':'none';isi+=' '+t('vfWhy_'+w)}
   $('pkJudul').textContent=T('t');$('pkIsi').textContent=isi;$('pkSaran').textContent=T('s');$('pkKapan').textContent=t('vfLblKapan')+' '+T('k');
   const meta=$('pkMeta');meta.textContent='';const cip=x=>{const e=document.createElement('span');e.textContent=x;meta.append(e)};
-  if(st==='asli'||st==='sah'){if(typeof r.waktu==='number')cip(new Date(r.waktu).toLocaleString(navigator.language||'en-GB',{dateStyle:'medium',timeStyle:'long'}));if(typeof r.lat==='number'&&typeof r.lon==='number')cip(r.lat.toFixed(5)+', '+r.lon.toFixed(5));if(r.kode)cip(String(r.kode))}meta.hidden=!meta.childElementCount;
+  if(st==='asli'||st==='sah'){if(typeof r.waktu==='number'){const LG=navigator.language||'en-GB';
+    if(Number.isFinite(r.zona)&&r.exifSama!==false){/* jam di zona tempat foto diambil (audit putaran 11): "13 Des 2026, 17.04 WIB (GMT+7)" */
+      const m=r.zona,h=Math.floor(Math.abs(m)/60),mn=Math.abs(m)%60,gmt='GMT'+(m<0?'-':'+')+h+(mn?':'+String(mn).padStart(2,'0'):''),nm=bhs==='id'&&{420:'WIB',480:'WITA',540:'WIT'}[m];
+      cip(new Date(r.waktu+m*60000).toLocaleString(LG,{dateStyle:'medium',timeStyle:'short',timeZone:'UTC'})+' '+(nm?nm+' ('+gmt+')':gmt));
+      const mb=-new Date(r.waktu).getTimezoneOffset();
+      if(mb!==m){const e=document.createElement('span');e.style.cssText='font-size:.8em;opacity:.75;display:block';e.textContent=t('vfJamAnda')+' '+new Date(r.waktu).toLocaleString(LG,{dateStyle:'medium',timeStyle:'short'})+' (GMT'+(mb<0?'-':'+')+Math.floor(Math.abs(mb)/60)+(Math.abs(mb)%60?':'+String(Math.abs(mb)%60).padStart(2,'0'):'')+')';meta.append(e)}}
+    else cip(new Date(r.waktu).toLocaleString(LG,{dateStyle:'medium',timeStyle:'long'}))}if(typeof r.lat==='number'&&typeof r.lon==='number')cip(r.lat.toFixed(5)+', '+r.lon.toFixed(5));if(r.kode)cip(String(r.kode))}meta.hidden=!meta.childElementCount;
   const d=$('pkRinci');d.textContent='';const baris=(k,v,n)=>{const e=document.createElement('div'),a=document.createElement('dt'),b=document.createElement('dd');a.textContent=t(k);b.textContent=t(v);if(n)b.className=n;e.append(a,b);d.append(e)};
   if(r.gambarSama!==undefined||r.ttSah!==undefined){const ok=r.gambarSama!==false&&r.ttSah!==false;baris('vfRIsi',ok?'vfVUtuh':'vfVBeda',ok?'ok':'bad')}
   if(r.exifSama!==undefined)baris('vfRLokWkt',r.exifSama?'vfVCocok':'vfVTdkCocok',r.exifSama?'ok':'bad');

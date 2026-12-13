@@ -41,7 +41,7 @@ function exif(j){const o={};try{const a=segmen(j).find(x=>x.m===0xe1&&String.fro
     if(txt(gp[1])==='S')la=-la;if(txt(gp[3])==='W')lo=-lo;o.lat=la;o.lon=lo}
   const jam=txt(ex[0x9003]),zona=txt(ex[0x9011]);
   if(jam){const m=/^(\d+):(\d+):(\d+) (\d+):(\d+):(\d+)$/.exec(jam);if(m){const z=zona&&/^[+-]\d\d:\d\d$/.test(zona)?zona:(zona==='Z'?'+00:00':null);
-    if(z){const sg=z[0]==='-'?-1:1;o.waktu=Date.UTC(+m[1],m[2]-1,+m[3],+m[4],+m[5],+m[6])-sg*((+z.slice(1,3))*60+(+z.slice(4,6)))*60000}
+    if(z){const sg0=z[0]==='-'?-1:1;o.zona=sg0*((+z.slice(1,3))*60+(+z.slice(4,6)));const sg=z[0]==='-'?-1:1;o.waktu=Date.UTC(+m[1],m[2]-1,+m[3],+m[4],+m[5],+m[6])-sg*((+z.slice(1,3))*60+(+z.slice(4,6)))*60000}
     else o.waktu=new Date(+m[1],m[2]-1,+m[3],+m[4],+m[5],+m[6]).getTime()}}
 }catch(e){}return o}
 function exifCocok(p,x){const adaGps=x.lat!=null&&x.lon!=null&&!(x.lat===0&&x.lon===0);
@@ -97,7 +97,7 @@ async function periksa(j,opsi){opsi=opsi||{};const akar=(opsi.akar||[]).map(b64)
     const pub=await subtle.importKey('spki',pubB,{name:'ECDSA',namedCurve:'P-256'},false,['verify']);
     const ttOk=await subtle.verify({name:'ECDSA',hash:'SHA-256'},pub,derKeRaw(tt,32),new TextEncoder().encode(payload));
     const p=JSON.parse(payload),ver=p.v||1;const gambarOk=p.h===(ver>=3?await sidikGambar3(j):ver>=2?await sidikGambar(j):await sidikScan(j));
-    r.waktu=p.w;if(p.la!==undefined){r.lat=p.la;r.lon=p.lo}if(p.k)r.kode=p.k;if(p.fk)r.palsu=true;
+    r.waktu=p.w;if(Number.isFinite(x.zona))r.zona=x.zona;/* menit timur UTC dari EXIF OffsetTimeOriginal; jam dinding+zona harus cocok dengan waktu bertanda tangan (exifCocok) */if(p.la!==undefined){r.lat=p.la;r.lon=p.lo}if(p.k)r.kode=p.k;if(p.fk)r.palsu=true;
     const exifOk=exifCocok(p,x);
     if(p.g&&p.w>0){r.jamGps=p.g;if(Math.abs(p.w-p.g)>120000)r.jamBeda=true}
     let bk={rantai:'tidak ada',chip:'none',app:null,boot:null,penuh:false};
