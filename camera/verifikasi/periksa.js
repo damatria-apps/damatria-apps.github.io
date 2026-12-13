@@ -36,7 +36,7 @@ function exif(j){const o={};try{const a=segmen(j).find(x=>x.m===0xe1&&String.fro
   const txt=e=>e?String.fromCharCode(...t.subarray(e.vo,e.vo+e.c)).replace(/\0+$/,''):null;
   const rat=(e,i)=>u32(e.vo+i*8)/u32(e.vo+i*8+4);
   const i0=ifd(u32(4)),ex=i0[0x8769]?ifd(u32(i0[0x8769].vo)):{},gp=i0[0x8825]?ifd(u32(i0[0x8825].vo)):{};
-  if(ex[0x9286]){const b=t.subarray(ex[0x9286].vo+8,ex[0x9286].vo+ex[0x9286].c);o.uc=new TextDecoder().decode(b).replace(/\0+$/,'').trim()}
+  if(ex[0x9286]){let b0=ex[0x9286].vo;/* awalan jenis 8 byte (ASCII\0\0\0) bisa ada atau tidak: foto Camera 0.1.121 tidak memilikinya (JSON langsung); tanpa pengecekan ini foto asli terbaca "tanpa segel" */if(t[b0]!==0x7b)b0+=8;const b=t.subarray(b0,ex[0x9286].vo+ex[0x9286].c);o.uc=new TextDecoder().decode(b).replace(/\0+$/,'').trim()}
   if(gp[2]&&gp[4]){let la=rat(gp[2],0)+rat(gp[2],1)/60+rat(gp[2],2)/3600,lo=rat(gp[4],0)+rat(gp[4],1)/60+rat(gp[4],2)/3600;
     if(txt(gp[1])==='S')la=-la;if(txt(gp[3])==='W')lo=-lo;o.lat=la;o.lon=lo}
   const jam=txt(ex[0x9003]),zona=txt(ex[0x9011]);
