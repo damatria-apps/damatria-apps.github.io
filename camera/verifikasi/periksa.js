@@ -70,9 +70,10 @@ async function bukti(rantai,pubB,akar,digestSah,ref){const h={rantai:'tidak ada'
     if(!sama(c[0].spki,pubB))return h;
     for(let i=0;i+1<c.length;i++){if(!(await ditandatangani(c[i],c[i+1])))return h}
     const top=c[c.length-1];let jang=null;for(const a of akar){if(sama(a.raw,top.raw)||await ditandatangani(top,a)){jang=a;break}}if(!jang)return h;
-    // audit putaran 10 T1: masa berlaku diperiksa pada WAKTU KUNCI DIBUAT (notBefore daun), bukan waktu foto (sertifikat RKP berumur ±2 bulan);
-    // rantai ke akar RSA lama (serial f92009e853b6b045) dipercaya tanpa melihat masa berlaku (dokumentasi Android). Foto tidak boleh lebih awal dari kunci.
-    const buat=c[0].nb;if(ref<buat-864e5)return h;
+    // audit putaran 11 T1 (dibuktikan dengan foto nyata): t = notBefore TERBESAR di rantai + 1 menit. Daun Keystore berlaku 1970..2048 (bawaan) dan perantara RKP hanya ~12 hari,
+    // jadi bukan waktu daun maupun waktu foto yang dipakai; pada t semua sertifikat berlaku bersamaan. Foto tidak boleh lebih awal dari t.
+    // Rantai ke akar RSA lama (serial f92009e853b6b045) dipercaya tanpa melihat masa berlaku (dokumentasi Android).
+    const buat=Math.max(...c.map(x=>x.nb));if(ref<buat-864e5)return h;
     const lama=jang.spki.length>300;/* akar RSA 4096 (lama) vs ECDSA P-384 (baru) */
     if(!lama){const t=buat+6e4;for(const x of c){if(t<x.nb||t>x.na)return h}}
     h.rantai='sah';if(!c[0].ext)return h;
