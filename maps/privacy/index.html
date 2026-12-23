@@ -4,7 +4,7 @@
 <body><header><div class="w"><a href="../"><img src="../mascot.svg" alt=""></a><a href="../"><b>Datria Maps</b></a></div></header>
 <main class="w"><nav class="lang"><a href="#id">Bahasa Indonesia</a> · <a href="../terms/">Terms of Service</a></nav>
 <h1>Datria Maps – Privacy Policy</h1>
-<p><em>Last updated: 13 December 2026</em></p>
+<p><em>Last updated: 23 December 2026</em></p>
 <p>Datria Maps ("the app") is developed and published by <strong>Damatria Developer</strong>, an individual developer. Contact: <strong>damatria.dev@gmail.com</strong>.</p>
 <h2>Summary</h2>
 <p class="ringkas">Datria Maps works offline and keeps your data <strong>on your device</strong>. There is no account, no advertising, no analytics, and no tracking. The developer never receives your points, photos, or location. Data leaves the device only when you choose to export or share it.</p>
@@ -27,10 +27,12 @@
 <li><strong>Basemap tiles.</strong> When the device is online and an online basemap is switched on, the app requests map tiles for the map area on screen from the map provider: <a href="https://openfreemap.org">OpenFreeMap</a> (vector street map, data © OpenStreetMap contributors), OpenStreetMap raster tiles. Esri World Imagery satellite imagery is currently switched off in the app; if it is turned on in a future version, tiles will be requested from Esri in the same way.</li>
 <li><strong>Custom basemaps you add.</strong> If you add your own XYZ or WMS map server in Layers, the app requests map tiles for the area on screen directly from the address you entered (some such servers use plain http://, which is not encrypted in transit; the app's own map sources always use https), and, if you tap download, stores them on the device. The address and any key inside it are saved on the device only (and in your own backups). When you export a Data ZIP to share, keys in the address (such as <code>token=</code> or <code>key=</code>) are replaced with a placeholder. The server you choose sees your IP address and the map area requested, and is not controlled by the developer.</li>
 <li><strong>Elevation data (Pro).</strong> To show elevation, elevation profiles, and slope for points, tracks, lines, and areas, the app downloads elevation tiles from <a href="https://registry.opendata.aws/terrain-tiles/">Terrain Tiles on AWS</a> (Amazon S3; in Indonesia based on SRTM). The request contains only the tile covering the object (about 10 km wide, larger for big areas), so AWS sees your IP address and that approximate area, not your exact points. Tiles are cached on the device; you can limit downloads to Wi-Fi and delete the cache in Settings.</li>
+<li><strong>Follow-terrain walking routes (Pro).</strong> When you calculate a route that follows the terrain, or prepare a route for use without signal, the app downloads elevation tiles (Terrain Tiles on AWS) and street-map tiles (OpenFreeMap) for the area around the route. The path itself is calculated on the device. Those providers see your IP address and the approximate area, not your points, route, or GPS position. Saved routes and the trail kept while you are being guided are stored on the device only.</li>
 <li><strong>Offline map download.</strong> When you tap <strong>Download area</strong>, the app downloads the street-map tiles for the area on screen from OpenFreeMap and stores them on the device.</li>
 <li><strong>Downloading a GeoPDF from a link.</strong> If you paste a link, the app downloads the file from that address (for example Google Drive or Dropbox).</li>
 <li><strong>Shared short links.</strong> If you share a shortened Google Maps link into the app (goo.gl or maps.app.goo.gl), the app follows that link once on Google's servers to read the coordinates it points to.</li>
 <li><strong>Checking purchases.</strong> The app checks purchases through Google Play Billing. Updates are delivered only through Google Play.</li>
+<li><strong>Google Play rating card.</strong> After a successful export, the app may occasionally ask Google Play to show its rating card. The card, and any rating or review you give, is handled by Google Play. The app does not learn whether you rated or what you wrote there, and sends none of your data.</li>
 <li><strong>Checking the date.</strong> At most every few hours while online, the app asks damatria-apps.github.io (or Google Play if that fails) for the current date, so promotional dates such as the free launch period cannot be bypassed by changing the phone clock. Only an ordinary request is sent; no data from the app.</li>
 </ul>
 <h2>Sharing</h2>
@@ -46,12 +48,12 @@
 <h2>Security</h2>
 <p>Data is stored in the app's private storage on your device. Protect your device with a screen lock. Exported and backup ZIP files are not encrypted.</p>
 <h2>Changes</h2>
-<p>If this policy changes, the new version will be published at this address with a new date.</p>
+<p>If this policy changes, the new version will be published at damatria-apps.github.io/maps/privacy with a new date, and included in the next app update.</p>
 <h2>Contact</h2>
 <p>Questions about this policy: <strong>damatria.dev@gmail.com</strong>.</p>
 
 <hr><div id="id" lang="id"><h1>Datria Maps – Kebijakan Privasi (Bahasa Indonesia)</h1>
-<p><em>Terakhir diperbarui: 13 Desember 2026</em></p>
+<p><em>Terakhir diperbarui: 23 Desember 2026</em></p>
 <p>Datria Maps ("aplikasi") dikembangkan dan diterbitkan oleh <strong>Damatria Developer</strong>, pengembang perorangan. Kontak: <strong>damatria.dev@gmail.com</strong>.</p>
 <p class="ringkas">Datria Maps bekerja tanpa sinyal dan menyimpan data Anda <strong>di HP Anda sendiri</strong>. Tidak ada akun, iklan, analitik, atau pelacakan. Pengembang tidak pernah menerima titik, foto, atau lokasi Anda. Data keluar dari HP hanya bila Anda sendiri mengekspor atau membagikannya.</p>
 <h2>Data yang dipakai aplikasi</h2>
@@ -70,10 +72,12 @@
 <li><strong>Ubin peta latar:</strong> saat HP online dan peta latar online dinyalakan, aplikasi meminta ubin peta untuk area yang tampil di layar dari <a href="https://openfreemap.org">OpenFreeMap</a> (peta jalan vektor, data © kontributor OpenStreetMap), ubin OpenStreetMap. Citra satelit Esri World Imagery saat ini dimatikan di aplikasi; bila dinyalakan lagi di versi mendatang, ubin diminta dari Esri dengan cara yang sama.</li>
 <li><strong>Peta dasar buatan Anda:</strong> bila Anda menambah server peta XYZ atau WMS sendiri di Lapisan, aplikasi meminta ubin peta untuk area di layar langsung ke alamat yang Anda isi (sebagian server memakai http:// biasa yang tidak terenkripsi; sumber peta bawaan app selalu memakai https) dan, bila Anda mengetuk unduh, menyimpannya di HP. Alamat dan kunci di dalamnya hanya disimpan di HP (dan di cadangan milik Anda). Saat Anda mengekspor Data ZIP untuk dibagikan, kunci di alamat (misalnya <code>token=</code> atau <code>key=</code>) diganti tanda pengisi. Server pilihan Anda melihat alamat IP dan area peta yang diminta, dan tidak dikendalikan pengembang.</li>
 <li><strong>Data ketinggian (Pro):</strong> untuk ketinggian, profil elevasi, dan kemiringan titik, jalur, garis, dan area, aplikasi mengunduh ubin ketinggian dari <a href="https://registry.opendata.aws/terrain-tiles/">Terrain Tiles on AWS</a> (Amazon S3; di Indonesia bersumber dari SRTM). Permintaan hanya berisi ubin yang mencakup objek (lebar sekitar 10 km, lebih besar untuk area luas), jadi AWS melihat alamat IP dan perkiraan area itu, bukan titik Anda yang tepat. Ubin disimpan di HP; unduhan bisa dibatasi Wi-Fi saja dan cache bisa dihapus di Pengaturan.</li>
+<li><strong>Rute jalan kaki ikuti medan (Pro):</strong> saat Anda menghitung rute yang mengikuti medan, atau menyiapkan rute untuk dipakai tanpa sinyal, aplikasi mengunduh ubin ketinggian (Terrain Tiles on AWS) dan ubin peta jalan (OpenFreeMap) di sekitar rute. Jalurnya dihitung di HP. Penyedia itu melihat alamat IP dan perkiraan areanya, bukan titik, rute, atau posisi GPS Anda. Rute tersimpan dan jejak selama dipandu hanya disimpan di HP.</li>
 <li><strong>Unduh peta offline:</strong> saat Anda mengetuk <strong>Unduh area</strong>, ubin peta jalan untuk area di layar diunduh dari OpenFreeMap dan disimpan di HP.</li>
 <li><strong>Unduh GeoPDF dari link</strong> yang Anda tempel (misalnya Google Drive atau Dropbox).</li>
 <li><strong>Link pendek yang dibagikan:</strong> bila Anda membagikan link pendek Google Maps (goo.gl atau maps.app.goo.gl) ke aplikasi, aplikasi mengikuti link itu sekali di server Google untuk membaca koordinatnya.</li>
 <li><strong>Cek pembelian:</strong> aplikasi memeriksa pembelian lewat Google Play Billing. Pembaruan hanya lewat Google Play.</li>
+<li><strong>Kartu penilaian Google Play:</strong> setelah ekspor berhasil, aplikasi sesekali bisa meminta Google Play menampilkan kartu penilaian. Kartu itu dan penilaian atau ulasan Anda ditangani Google Play. Aplikasi tidak tahu apakah Anda memberi nilai atau apa isinya di sana, dan tidak mengirim data Anda.</li>
 <li><strong>Cek tanggal:</strong> paling sering beberapa jam sekali saat online, aplikasi menanyakan tanggal saat ini ke damatria-apps.github.io (atau Google Play bila gagal), supaya tanggal promo seperti masa peluncuran gratis tidak bisa diakali dengan mengubah jam HP. Hanya permintaan biasa yang dikirim, tanpa data dari aplikasi.</li>
 </ul>
 <h2>Berbagi</h2>
@@ -89,7 +93,7 @@
 <h2>Keamanan</h2>
 <p>Data disimpan di penyimpanan privat aplikasi di HP Anda. Lindungi HP dengan kunci layar. Berkas ekspor dan cadangan tidak dienkripsi.</p>
 <h2>Perubahan</h2>
-<p>Bila kebijakan ini berubah, versi barunya diterbitkan di alamat ini dengan tanggal baru.</p>
+<p>Bila kebijakan ini berubah, versi barunya diterbitkan di damatria-apps.github.io/maps/privacy dengan tanggal baru, dan disertakan di pembaruan aplikasi berikutnya.</p>
 <h2>Kontak</h2>
 <p>Pertanyaan tentang kebijakan ini: <strong>damatria.dev@gmail.com</strong>.</p>
 </div>
