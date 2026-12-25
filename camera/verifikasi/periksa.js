@@ -112,5 +112,39 @@ async function periksa(j,opsi){opsi=opsi||{};const akar=(opsi.akar||[]).map(b64)
     r.status=!ttOk||!gambarOk||!exifOk?'diubah':(bk.penuh&&!ragu?'asli':'sah');
   }catch(e){r.status='diubah'}
   return r}
-G.DatriaVerif={periksa};if(typeof module!=='undefined')module.exports=G.DatriaVerif;
+// ---- VIDEO (segel DGV1: kotak uuid terakhir di MP4). Berkas dibaca per 4 MB, jadi video besar tidak memenuhi memori ----
+const BLOK=4<<20,IDV='b3a7d1c05e2f4a6f9c1d44475631a001';
+const baca=async(f,a,z)=>new Uint8Array(await f.slice(a,z).arrayBuffer());
+async function periksaVideo(f,opsi,maju){opsi=opsi||{};const N=f.size,r={jenis:'video'};let p=0,sg=null,buntut=false;
+  while(p+8<=N){const h=await baca(f,p,p+32),dv=new DataView(h.buffer),nm=String.fromCharCode(...h.subarray(4,8));let n=dv.getUint32(0);
+    if(p===0&&nm!=='ftyp')return{jenis:'video',status:'rusak'};
+    if(n===1)n=h.length>=16?Number(dv.getBigUint64(8)):0;else if(n===0)n=N-p;
+    if(n<8||p+n>N){buntut=true;break}
+    if(sg)buntut=true;
+    if(nm==='uuid'&&n<=200000&&hex(h.subarray(8,24))===IDV){sg={a:p,z:p+n};buntut=false}
+    p+=n}
+  if(p<N)buntut=true;
+  if(!sg)return{jenis:'video',status:p<N?'rusak':'tanpa'};
+  try{const cat=new TextDecoder().decode(await baca(f,sg.a+24,sg.z)),b=cat.split('.');if(b.length!==5||b[0]!=='DGV1')return{jenis:'video',status:'diubah'};
+    const isi=new TextDecoder().decode(b64u(b[1])),pubB=b64u(b[3]),pub=await subtle.importKey('spki',pubB,{name:'ECDSA',namedCurve:'P-256'},false,['verify']);
+    const ttOk=await subtle.verify({name:'ECDSA',hash:'SHA-256'},pub,derKeRaw(b64u(b[2]),32),new TextEncoder().encode(isi)),q=JSON.parse(isi);
+    if(q.t!=='video')return{jenis:'video',status:'diubah'};
+    let lokOk=true,ok=!buntut&&q.n===sg.a;const x=q.x;if(x&&!(x[0]>=0&&x[1]>=8&&x[1]<=1024&&x[0]+x[1]<=sg.a))ok=false;
+    // kotak lokasi: hanya boleh berisi lokasi yang ditandatangani, atau dikosongkan Android ("free" + nol)
+    if(ok&&x){const l=await baca(f,x[0],x[0]+x[1]),j=String.fromCharCode(...l.subarray(0,4));
+      if(j==='free'){lokOk=l.subarray(4).every(v=>v===0);r.lokasiDisembunyikan=lokOk}
+      else{const m=/([+-]\d+\.\d+)([+-]\d+\.\d+)/.exec(String.fromCharCode(...l.subarray(8)));lokOk=j==='\xa9xyz'&&!!m&&Math.abs(+m[1]-q.la)<2e-4&&Math.abs(+m[2]-q.lo)<2e-4}}
+    if(ok){const ds=[];for(let o=0;o<sg.a;o+=BLOK){const z=Math.min(o+BLOK,sg.a),u=await baca(f,o,z);
+        if(x){const a=Math.max(x[0],o),e=Math.min(x[0]+x[1],z);if(a<e)u.fill(0,a-o,e-o)}
+        ds.push(await sha(u));if(maju)maju(z/sg.a)}
+      ok=hex(await sha(gabung(ds)))===q.h}
+    const bag=b[4]?b[4].split('~'):[],bk=bag.length>6?{rantai:'gagal',chip:'none'}:await bukti(bag.map(b64u),pubB,(opsi.akar||[]).map(b64).map(cert),opsi.digestSah||[],q.g||q.w);
+    r.waktu=q.w;r.durasi=q.d;if(Number.isFinite(q.z))r.zona=q.z;if(q.la!==undefined){r.lat=q.la;r.lon=q.lo}if(q.k)r.kode=q.k;if(q.fk)r.palsu=true;
+    if(q.g>0){r.jamGps=q.g;if(Math.abs(q.w-q.g)>120000)r.jamBeda=true}else r.tanpaJamGps=true;
+    r.rantai=bk.rantai;if(bk.rantai!=='tidak ada'){r.chip=bk.chip;if(bk.app)r.app=bk.app;if(bk.boot)r.boot=bk.boot}
+    r.gambarSama=ok;r.ttSah=ttOk;r.exifSama=lokOk;
+    r.status=!ttOk||!ok||!lokOk?'diubah':(bk.penuh&&!r.palsu&&!r.jamBeda&&!r.tanpaJamGps?'asli':'sah');
+  }catch(e){r.status=e&&e.name==='NotReadableError'?'rusak':'diubah'}
+  return r}
+G.DatriaVerif={periksa,periksaVideo};if(typeof module!=='undefined')module.exports=G.DatriaVerif;
 })(typeof window!=='undefined'?window:globalThis);

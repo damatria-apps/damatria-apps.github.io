@@ -1,8 +1,8 @@
 <!DOCTYPE html>
 <html lang="id"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'none'; base-uri 'none'; form-action 'none'">
-<title>Periksa foto · Datria GPS Camera</title>
-<meta name="description" content="Periksa keaslian foto Datria GPS Camera langsung di browser. Tanpa unggah, tanpa akun.">
+<title>Periksa foto atau video · Datria GPS Camera</title>
+<meta name="description" content="Periksa keaslian foto dan video Datria GPS Camera langsung di browser. Tanpa unggah, tanpa akun.">
 <style>
 @font-face{font-family:IN;src:url(font/inter-latin-500-normal.woff2) format('woff2');font-weight:500}
 @font-face{font-family:IN;src:url(font/inter-latin-600-normal.woff2) format('woff2');font-weight:600}
@@ -20,7 +20,7 @@ h1{font:400 34px/1.15 SS4,serif;margin:10px 0 8px}
 .pilih input{display:none}.pilih .tombol{color:#fff;font-size:13px}
 .tombol{display:inline-block;margin-top:14px;padding:12px 26px;border-radius:999px;background:var(--bata);color:#fff;font:600 13px IN;letter-spacing:.04em}
 .privasi{display:flex;gap:8px;align-items:center;justify-content:center;margin:14px 0 26px;color:var(--redup);font-size:12.5px}
-.privasi i{width:8px;height:8px;border-radius:50%;background:#3f8f5f;display:inline-block}
+.privasi i{flex:none;width:8px;height:8px;border-radius:50%;background:#3f8f5f;display:inline-block}
 #hasil{background:var(--krem2);border-radius:24px;padding:26px 22px 20px;text-align:center;box-shadow:0 8px 30px rgba(0,0,0,.08);border:1px solid var(--garis)}
 #hasil[hidden]{display:none}
 .pkSegel{width:84px;height:84px;margin:2px auto 14px;border-radius:50%;display:grid;place-items:center;background:color-mix(in srgb,var(--sc) 14%,transparent);box-shadow:0 0 0 1px color-mix(in srgb,var(--sc) 32%,transparent)}
@@ -30,24 +30,24 @@ h1{font:400 34px/1.15 SS4,serif;margin:10px 0 8px}
 .pkIsi{margin:10px 0 12px;font:500 14px/1.55 IN;color:var(--redup)}
 .pkMeta{display:flex;flex-wrap:wrap;justify-content:center;gap:6px;margin:0 0 14px}.pkMeta span{font:600 12px IN;padding:5px 11px;border-radius:999px;background:rgba(36,33,28,.06)}
 @media(prefers-color-scheme:dark){.pkMeta span{background:rgba(240,235,226,.09)}}
-.pkSaran{text-align:left;border-radius:14px;padding:11px 14px;background:color-mix(in srgb,var(--sc) 10%,transparent);border-left:4px solid var(--sc);margin-bottom:12px}
+.pkSaran{text-align:start;border-radius:14px;padding:11px 14px;background:color-mix(in srgb,var(--sc) 10%,transparent);border-inline-start:4px solid var(--sc);margin-bottom:12px}
 .pkSaran i{display:block;font:700 10.5px IN;letter-spacing:.09em;text-transform:uppercase;font-style:normal;color:var(--sc);margin-bottom:3px}.pkSaran span{font:600 13.5px/1.5 IN}
 .pkBukti{display:flex;justify-content:space-between;align-items:center;width:100%;padding:12px 14px;border:1px solid var(--garis);border-radius:14px;font:600 13px IN;color:var(--tinta);background:none;margin-bottom:10px;cursor:pointer}
 .pkBukti[aria-expanded=true] em{display:inline-block;transform:rotate(180deg)}.pkBukti em{font-style:normal}
-.pkDetail{text-align:left}.pkDetail[hidden]{display:none}
-dl{margin:0 0 8px;font:500 13px/1.5 IN}dl div{display:flex;justify-content:space-between;gap:12px;padding:7px 0;border-top:1px solid var(--garis)}dt{color:var(--redup)}dd{margin:0;text-align:right}
-dd.ok::before,dd.warn::before,dd.bad::before{content:"";display:inline-block;width:8px;height:8px;border-radius:50%;margin-right:7px;vertical-align:1px}
+.pkDetail{text-align:start}.pkDetail[hidden]{display:none}
+dl{margin:0 0 8px;font:500 13px/1.5 IN}dl div{display:flex;justify-content:space-between;gap:12px;padding:7px 0;border-top:1px solid var(--garis)}dt{color:var(--redup)}dd{margin:0;text-align:end}
+dd.ok::before,dd.warn::before,dd.bad::before{content:"";display:inline-block;width:8px;height:8px;border-radius:50%;margin-inline-end:7px;vertical-align:1px}
 dd.ok::before{background:#3f8f5f}dd.warn::before{background:#c98a1b}dd.bad::before{background:#c0392b}
-.mini{font:500 11.5px/1.5 IN;color:var(--redup);margin:6px 0;text-align:left}
+.mini{font:500 11.5px/1.5 IN;color:var(--redup);margin:6px 0;text-align:start}
 .lagi{margin-top:6px;width:100%;padding:13px;border-radius:999px;background:var(--bata);color:#fff;font:600 13px IN;letter-spacing:.04em;border:0;cursor:pointer}
 footer{margin-top:34px;color:var(--redup);font-size:12px;text-align:center}footer a{color:var(--bata)}
 </style></head><body><main>
 <div class="merek">Datria GPS Camera</div>
-<h1 data-t="wTitle">Periksa keaslian foto</h1>
-<p class="lead" data-t="wLead">Buka foto dari Datria GPS Camera untuk memastikan fotonya asli dan belum diubah.</p>
-<label class="pilih" id="drop"><input type="file" id="berkas" accept="image/jpeg,.jpg,.jpeg"><b data-t="wDrop">Jatuhkan foto di sini</b><span data-t="wDropS">atau ketuk untuk memilih berkas</span><br><span class="tombol" data-t="wPilih">Pilih foto</span></label>
-<div class="privasi"><i></i><span data-t="wPriv">Diproses di browser Anda. Foto tidak dikirim ke mana pun.</span></div>
-<section id="hasil" hidden><div id="pkSegel" class="pkSegel"><span></span></div><b id="pkJudul"></b><p id="pkIsi" class="pkIsi"></p><div id="pkMeta" class="pkMeta"></div><div class="pkSaran"><i data-t="vfLblSaran"></i><span id="pkSaran"></span></div><button id="pkBukti" class="pkBukti" aria-expanded="false"><span></span><em>▾</em></button><div id="pkDetail" class="pkDetail" hidden><dl id="pkRinci"></dl><p id="pkKapan" class="mini"></p></div><p class="mini" data-t="chkTipWa"></p><button class="lagi" id="lagi" data-t="chkAgain">Periksa lagi</button></section>
+<h1 data-t="wTitle">Periksa keaslian foto dan video</h1>
+<p class="lead" data-t="wLead">Buka foto atau video dari Datria GPS Camera untuk memastikan isinya asli dan belum diubah.</p>
+<label class="pilih" id="drop"><input type="file" id="berkas" accept="image/jpeg,video/mp4,.jpg,.jpeg,.mp4"><b data-t="wDrop">Jatuhkan foto atau video di sini</b><span data-t="wDropS">atau ketuk untuk memilih berkas</span><br><span class="tombol" data-t="wPilih">Pilih berkas</span></label>
+<div class="privasi"><i></i><span data-t="wPriv">Diproses di browser Anda. Berkas tidak dikirim ke mana pun.</span></div>
+<div id="maju" hidden role="status" style="margin:0 0 18px;font:600 12.5px IN;color:var(--redup);text-align:center"><div style="height:6px;border-radius:9px;background:var(--bata);width:0;margin-bottom:8px"></div><span></span></div><section id="hasil" hidden><div id="pkSegel" class="pkSegel"><span></span></div><b id="pkJudul"></b><p id="pkIsi" class="pkIsi"></p><div id="pkMeta" class="pkMeta"></div><div class="pkSaran"><i data-t="vfLblSaran"></i><span id="pkSaran"></span></div><button id="pkBukti" class="pkBukti" aria-expanded="false"><span></span><em>▾</em></button><div id="pkDetail" class="pkDetail" hidden><dl id="pkRinci"></dl><p id="pkKapan" class="mini"></p></div><p class="mini" data-t="chkTipWa"></p><button class="lagi" id="lagi" data-t="chkAgain">Periksa lagi</button></section>
 <footer><span data-t="wFoot">Hasil terbaik untuk berkas asli yang dikirim sebagai dokumen/berkas, bukan lewat foto biasa WhatsApp/Telegram.</span><br><a href="../">Datria GPS Camera</a></footer>
 </main>
-<script src="teks.js?v=20261213e"></script><script src="teks-vf.js?v=20261213e"></script><script src="teks-bahasa.js?v=20261213e"></script><script src="akar.js?v=20261214b"></script><script src="periksa.js?v=20261224a"></script><script src="web.js?v=20261213e"></script></body></html>
+<script src="teks.js?v=20261213e"></script><script src="teks-vf.js?v=20261213e"></script><script src="teks-bahasa.js?v=20261213e"></script><script src="teks-video.js?v=20261225a"></script><script src="akar.js?v=20261214b"></script><script src="periksa.js?v=20261225a"></script><script src="web.js?v=20261225a"></script></body></html>
