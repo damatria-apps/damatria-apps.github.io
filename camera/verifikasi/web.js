@@ -21,7 +21,7 @@ function tampil(st,r){r=r||{};const L=$('hasil');if(!WARNA[st])st='rusak';L.styl
       const mb=-new Date(r.waktu).getTimezoneOffset();
       if(mb!==m){const e=document.createElement('span');e.style.cssText='font-size:.8em;opacity:.75;display:block';e.textContent=t('vfJamAnda')+' '+new Date(r.waktu).toLocaleString(LG,{dateStyle:'medium',timeStyle:'short'})+' (GMT'+(mb<0?'-':'+')+Math.floor(Math.abs(mb)/60)+(Math.abs(mb)%60?':'+String(Math.abs(mb)%60).padStart(2,'0'):'')+')';meta.append(e)}}
     else cip(new Date(r.waktu).toLocaleString(LG,{dateStyle:'medium',timeStyle:'long'}))}if(typeof r.lat==='number'&&typeof r.lon==='number')cip('\u2066'+r.lat.toFixed(5)+', '+r.lon.toFixed(5)+'\u2069');if(r.kode)cip(String(r.kode));if(r.durasi)cip(t('vDurasi')+' '+Math.floor(r.durasi/60000)+':'+String(Math.round(r.durasi/1000)%60).padStart(2,'0'))}meta.hidden=!meta.childElementCount;
-  const d=$('pkRinci');d.textContent='';const baris=(k,v,n)=>{const e=document.createElement('div'),a=document.createElement('dt'),b=document.createElement('dd');a.textContent=tv(k);b.textContent=t(v);if(n)b.className=n;e.append(a,b);d.append(e)};
+  const d=$('pkRinci');d.textContent='';const baris=(k,v,n)=>{const e=document.createElement('div'),a=document.createElement('dt'),b=document.createElement('dd');a.textContent=tv(k);b.textContent=tv(v);if(n)b.className=n;e.append(a,b);d.append(e)};
   if(r.gambarSama!==undefined||r.ttSah!==undefined){const ok=r.gambarSama!==false&&r.ttSah!==false;baris('vfRIsi',ok?'vfVUtuh':'vfVBeda',ok?'ok':'bad')}
   if(r.exifSama!==undefined)baris('vfRLokWkt',r.exifSama?'vfVCocok':'vfVTdkCocok',r.exifSama?'ok':'bad');
   if(r.palsu)baris('vfRPalsu','vfVPalsu','warn');

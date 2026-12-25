@@ -130,9 +130,9 @@ async function periksaVideo(f,opsi,maju){opsi=opsi||{};const N=f.size,r={jenis:'
     const ttOk=await subtle.verify({name:'ECDSA',hash:'SHA-256'},pub,derKeRaw(b64u(b[2]),32),new TextEncoder().encode(isi)),q=JSON.parse(isi);
     if(q.t!=='video')return{jenis:'video',status:'diubah'};
     let lokOk=true,ok=!buntut&&q.n===sg.a;const x=q.x;if(x&&!(x[0]>=0&&x[1]>=8&&x[1]<=1024&&x[0]+x[1]<=sg.a))ok=false;
-    // kotak lokasi: hanya boleh berisi lokasi yang ditandatangani, atau dikosongkan Android ("free" + nol)
+    // kotak lokasi: hanya boleh berisi lokasi yang ditandatangani, atau dikosongkan Android ("free" + nol, atau nol semua di sebagian HP)
     if(ok&&x){const l=await baca(f,x[0],x[0]+x[1]),j=String.fromCharCode(...l.subarray(0,4));
-      if(j==='free'){lokOk=l.subarray(4).every(v=>v===0);r.lokasiDisembunyikan=lokOk}
+      if(j==='free'||j==='\0\0\0\0'){lokOk=l.subarray(4).every(v=>v===0);r.lokasiDisembunyikan=lokOk}
       else{const m=/([+-]\d+\.\d+)([+-]\d+\.\d+)/.exec(String.fromCharCode(...l.subarray(8)));lokOk=j==='\xa9xyz'&&!!m&&Math.abs(+m[1]-q.la)<2e-4&&Math.abs(+m[2]-q.lo)<2e-4}}
     if(ok){const ds=[];for(let o=0;o<sg.a;o+=BLOK){const z=Math.min(o+BLOK,sg.a),u=await baca(f,o,z);
         if(x){const a=Math.max(x[0],o),e=Math.min(x[0]+x[1],z);if(a<e)u.fill(0,a-o,e-o)}

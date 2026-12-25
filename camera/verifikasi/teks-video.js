@@ -35,11 +35,13 @@ ja:["動画は安全ですが、まだギャラリーにありません。アプ
 ko:["동영상은 안전하지만 아직 갤러리에 없습니다. 앱을 다시 열면 저장됩니다.","Datria GPS Camera 동영상의 진위를 여기서 검증하세요(계정 불필요):"],
 ar:["الفيديو آمن لكنه ليس في المعرض بعد. افتح التطبيق مجددًا لحفظه.","تحقّق من صحة فيديو Datria GPS Camera هنا دون حساب:"],
 ru:["Видео цело, но ещё не в галерее. Снова откройте приложение, чтобы сохранить его.","Верифицируйте видео Datria GPS Camera здесь, без аккаунта:"]};
-const B={es:{v_vf_diubah_t:"Editado",v_vf_asli_s:"Si es importante, compárelo igualmente con otra fuente."},
+const ASAL={"en":"Video origin","id":"Asal video","es":"Origen del vídeo","pt":"Origem do vídeo","fr":"Origine de la vidéo","de":"Herkunft des Videos","ms":"Asal video","vi":"Nguồn gốc video","hi":"वीडियो का स्रोत","zh":"视频来源","zht":"影片來源","ja":"動画の出所","ko":"동영상 출처","ar":"مصدر الفيديو","ru":"Происхождение видео"};
+const FAKE={"en":"Fake GPS was on while recording","id":"Fake GPS aktif saat merekam","es":"Fake GPS activo al grabar","pt":"Fake GPS ativo ao gravar","fr":"Fake GPS actif pendant l'enregistrement","de":"Fake GPS war bei der Aufnahme aktiv","ms":"Fake GPS aktif semasa merakam","vi":"Fake GPS đang bật khi quay","hi":"रिकॉर्डिंग के समय Fake GPS चालू था","zh":"录制时开启了虚拟定位","zht":"錄製時開啟了虛擬定位","ja":"録画時に偽GPSが有効でした","ko":"녹화 당시 가짜 GPS가 켜져 있었음","ar":"كان GPS مزيف مفعّلًا أثناء التسجيل","ru":"При съёмке был включён поддельный GPS"};
+const B={es:{v_vf_tanpa_s:"Pida que lo envíen de nuevo como archivo (documento).",v_vf_diubah_t:"Editado",v_vf_asli_s:"Si es importante, compárelo igualmente con otra fuente."},
 pt:{v_vf_diubah_t:"Editado",v_vf_asli_s:"Se isso for importante, confira também com outra fonte.",v_bgBerkasD:"A marca de autenticidade fica intacta. Enviado como documento pelo WhatsApp, Telegram ou e-mail."},
 fr:{v_bgBerkasD:"La marque d'authenticité reste intacte. Envoyée comme document par WhatsApp, Telegram ou e-mail."},
 zh:{chkAgain:"检查其他文件",chkSub:"是原件还是已编辑?",v_vf_asli_t:"原始视频"},zht:{chkAgain:"檢查其他檔案",chkSub:"是原件還是已編輯?",v_vf_asli_t:"原始影片"},vi:{chkAgain:"Kiểm tra tệp khác",chkSub:"Bản gốc hay đã chỉnh sửa?"},ko:{chkAgain:"다른 파일 확인"},ja:{chkAgain:"別のファイルを確認"},
-ar:{chkAgain:"فحص ملف آخر",v_vf_asli_t:"أصلي",v_vf_diubah_t:"معدّل",v_vf_asli_s:"إذا كان الأمر مهمًا، فقارنه مع مصدر آخر.",v_bgBerkasD:"تبقى علامة الأصالة سليمة. يُرسل كمستند عبر واتساب أو تيليجرام أو البريد."}};
+ar:{chkAgain:"فحص ملف آخر",v_vf_tanpa_s:"اطلب إعادة إرساله كملف (مستند).",v_vf_asli_t:"أصلي",v_vf_diubah_t:"معدّل",v_vf_asli_s:"إذا كان الأمر مهمًا، فقارنه مع مصدر آخر.",v_bgBerkasD:"تبقى علامة الأصالة سليمة. يُرسل كمستند عبر واتساب أو تيليجرام أو البريد."}};
 window.BHS_VERIF=window.BHS_VERIF||{};window.BHS_VIDEO={};// BHS_VIDEO dipakai situs, yang menyusun kamusnya sendiri
-for(const l in V){const o=window.BHS_VERIF[l]=window.BHS_VERIF[l]||{};K.forEach((k,i)=>{o[k]=V[l][i]});o.vTunda=T[l][0];o.v_lkMsg=T[l][1];Object.assign(o,B[l]);const w=window.BHS_VIDEO[l]={vTunda:o.vTunda,v_lkMsg:o.v_lkMsg};K.forEach(k=>{w[k]=o[k]});Object.assign(w,B[l])}
+for(const l in V){const o=window.BHS_VERIF[l]=window.BHS_VERIF[l]||{};K.forEach((k,i)=>{o[k]=V[l][i]});o.vTunda=T[l][0];o.v_lkMsg=T[l][1];o.v_vfRKunci=ASAL[l];o.v_chkFakeV=o.v_vfVPalsu=FAKE[l];Object.assign(o,B[l]);const w=window.BHS_VIDEO[l]={vTunda:o.vTunda,v_lkMsg:o.v_lkMsg,v_vfRKunci:ASAL[l],v_vfVPalsu:FAKE[l]};K.forEach(k=>{w[k]=o[k]});Object.assign(w,B[l])}
 })();
