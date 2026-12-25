@@ -50,15 +50,16 @@ function exifCocok(p,x){const adaGps=x.lat!=null&&x.lon!=null&&!(x.lat===0&&x.lo
 // ---- ECDSA DER -> mentah ----
 function derKeRaw(d,n){const s=tl(d,0);const r=tl(d,s.vs),q=tl(d,r.ve);const f=t=>{let a=d.subarray(t.vs,t.ve);while(a.length>n&&a[0]===0)a=a.subarray(1);const o=new Uint8Array(n);o.set(a,n-a.length);return o};return gabung([f(r),f(q)])}
 // ---- sertifikat X.509 ----
-const OID={ecPub:'2a8648ce3d0201',p256:'2a8648ce3d030107',p384:'2b81040022',rsa:'2a864886f70d010101',ecS256:'2a8648ce3d040302',ecS384:'2a8648ce3d040303',rsaS256:'2a864886f70d01010b',att:'2b06010401d679020111'};
+const OID={ecPub:'2a8648ce3d0201',p256:'2a8648ce3d030107',p384:'2b81040022',rsa:'2a864886f70d010101',ecS256:'2a8648ce3d040302',ecS384:'2a8648ce3d040303',rsaS256:'2a864886f70d01010b',att:'2b06010401d679020111',bc:'551d13'};
 const oidHex=(b,t)=>hex(b.subarray(t.vs,t.ve));
 function cert(d){const c=tl(d,0),tbs=tl(d,c.vs),sa=tl(d,tbs.ve),sg=tl(d,sa.ve);let p=tbs.vs;let x=tl(d,p);if(x.ctx&&x.num===0)p=x.ve;
   const ser=tl(d,p);const alg=tl(d,ser.ve);const iss=tl(d,alg.ve);const val=tl(d,iss.ve);const sub=tl(d,val.ve);const spki=tl(d,sub.ve);
   const nb=tl(d,val.vs),na=tl(d,nb.ve);const tm=t=>{const s=new TextDecoder().decode(d.subarray(t.vs,t.ve));const g=s.length===15;const y=g?+s.slice(0,4):(+s.slice(0,2)<50?2000:1900)+ +s.slice(0,2),o=g?4:2;return Date.UTC(y,+s.slice(o,o+2)-1,+s.slice(o+2,o+4),+s.slice(o+4,o+6),+s.slice(o+6,o+8),+s.slice(o+8,o+10))};
   const kalg=tl(d,spki.vs);const ka=tl(d,kalg.vs);const kp=tl(d,ka.ve);
-  let ext=null;let q=spki.ve;while(q<tbs.ve){const e=tl(d,q);q=e.ve;if(e.ctx&&e.num===3){const l=tl(d,e.vs);let r=l.vs;while(r<l.ve){const ex=tl(d,r);r=ex.ve;const o=tl(d,ex.vs);if(oidHex(d,o)===OID.att){let z=tl(d,o.ve);if(d[z.s]===1)z=tl(d,z.ve);ext=d.subarray(z.vs,z.ve)}}}}
+  let ext=null,ca=false;let q=spki.ve;while(q<tbs.ve){const e=tl(d,q);q=e.ve;if(e.ctx&&e.num===3){const l=tl(d,e.vs);let r=l.vs;while(r<l.ve){const ex=tl(d,r);r=ex.ve;const o=tl(d,ex.vs);if(oidHex(d,o)===OID.att){let z=tl(d,o.ve);if(d[z.s]===1)z=tl(d,z.ve);ext=d.subarray(z.vs,z.ve)}
+    else if(oidHex(d,o)===OID.bc){let z=tl(d,o.ve);if(d[z.s]===1)z=tl(d,z.ve);const sq=tl(d,z.vs);if(sq.vs<sq.ve){const v=tl(d,sq.vs);ca=d[v.s]===1&&d[v.vs]!==0}}}}}
   const jenis=oidHex(d,ka)===OID.rsa?'rsa':(oidHex(d,kp)===OID.p384?'p384':'p256');
-  return{raw:d.subarray(c.s,c.ve),tbs:d.subarray(tbs.s,tbs.ve),sigAlg:oidHex(d,tl(d,sa.vs)),sig:d.subarray(sg.vs+1,sg.ve),spki:d.subarray(spki.s,spki.ve),nb:tm(nb),na:tm(na),ext,jenis}}
+  return{raw:d.subarray(c.s,c.ve),tbs:d.subarray(tbs.s,tbs.ve),sigAlg:oidHex(d,tl(d,sa.vs)),sig:d.subarray(sg.vs+1,sg.ve),spki:d.subarray(spki.s,spki.ve),nb:tm(nb),na:tm(na),ext,ca,jenis}}
 async function ditandatangani(c,pen){const a=c.sigAlg;
   if(pen.jenis==='rsa'){const k=await subtle.importKey('spki',pen.spki,{name:'RSASSA-PKCS1-v1_5',hash:'SHA-256'},false,['verify']);return subtle.verify('RSASSA-PKCS1-v1_5',k,c.sig,c.tbs)}
   const n=pen.jenis==='p384'?48:32,k=await subtle.importKey('spki',pen.spki,{name:'ECDSA',namedCurve:pen.jenis==='p384'?'P-384':'P-256'},false,['verify']);
@@ -68,6 +69,8 @@ let CH;
 async function bukti(rantai,pubB,akar,digestSah,ref){const h={rantai:'tidak ada',chip:'none',app:null,boot:null,penuh:false};if(!rantai||rantai.length<2)return h;h.rantai='gagal';
   try{CH=CH||await sha(new TextEncoder().encode('datria.gpscamera.keaslian.v2'));const c=rantai.map(cert);
     if(!sama(c[0].spki,pubB))return h;
+    // Rantai yang disambung sendiri ditolak: semua penerbit wajib CA, dan ekstensi atestasi hanya boleh ada di daun (dokumentasi Android Key Attestation).
+    for(let i=1;i<c.length;i++)if(!c[i].ca||c[i].ext)return h;
     for(let i=0;i+1<c.length;i++){if(!(await ditandatangani(c[i],c[i+1])))return h}
     const top=c[c.length-1];let jang=null;for(const a of akar){if(sama(a.raw,top.raw)||await ditandatangani(top,a)){jang=a;break}}if(!jang)return h;
     // audit putaran 11 T1 (dibuktikan dengan foto nyata): t = notBefore TERBESAR di rantai + 1 menit. Daun Keystore berlaku 1970..2048 (bawaan) dan perantara RKP hanya ~12 hari,
