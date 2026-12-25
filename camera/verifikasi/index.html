@@ -40,14 +40,21 @@ dd.ok::before,dd.warn::before,dd.bad::before{content:"";display:inline-block;wid
 dd.ok::before{background:#3f8f5f}dd.warn::before{background:#c98a1b}dd.bad::before{background:#c0392b}
 .mini{font:500 11.5px/1.5 IN;color:var(--redup);margin:6px 0;text-align:start}
 .lagi{margin-top:6px;width:100%;padding:13px;border-radius:999px;background:var(--bata);color:#fff;font:600 13px IN;letter-spacing:.04em;border:0;cursor:pointer}
+.wa{margin:0 0 22px;border:1px solid var(--garis);border-radius:16px;font-size:13.5px}
+.wa summary{padding:13px 16px;font:600 13.5px IN,system-ui,sans-serif;cursor:pointer;display:flex;justify-content:space-between;gap:12px;align-items:center;list-style:none}.wa summary::-webkit-details-marker{display:none}
+.wa summary em{font-style:normal;flex:none;color:var(--redup)}.wa[open] summary em{transform:rotate(180deg)}
+.wa div{padding:0 16px 14px}.wa h2{font:700 11px IN,system-ui,sans-serif;letter-spacing:.09em;text-transform:uppercase;color:var(--bata);margin:6px 0 4px}
+.wa ol{margin:0 0 14px;padding-inline-start:20px}.wa li{margin:0 0 6px}.wa p{margin:0;color:var(--redup);font-size:12.5px}
+.wa bdi{display:block;direction:ltr;text-align:start;margin:5px 0 0;padding:8px 11px;border-radius:10px;background:var(--krem2);font:600 12.5px/1.6 IN,system-ui,sans-serif;overflow-wrap:anywhere}.wa small{display:block;color:var(--redup);font-size:11.5px;font-weight:500}
 footer{margin-top:34px;color:var(--redup);font-size:12px;text-align:center}footer a{color:var(--bata)}
 </style></head><body><main>
 <div class="merek">Datria GPS Camera</div>
 <h1 data-t="wTitle">Periksa keaslian foto dan video</h1>
 <p class="lead" data-t="wLead">Buka foto atau video dari Datria GPS Camera untuk memastikan isinya asli dan belum diubah.</p>
-<label class="pilih" id="drop"><input type="file" id="berkas" accept="image/jpeg,video/mp4,.jpg,.jpeg,.mp4"><b data-t="wDrop">Jatuhkan foto atau video di sini</b><span data-t="wDropS">atau ketuk untuk memilih berkas</span><br><span class="tombol" data-t="wPilih">Pilih berkas</span></label>
+<label class="pilih" id="drop"><input type="file" id="berkas" accept="image/jpeg,video/mp4,application/octet-stream,.jpg,.jpeg,.mp4"><b data-t="wDrop">Jatuhkan foto atau video di sini</b><span data-t="wDropS">atau ketuk untuk memilih berkas</span><br><span class="tombol" data-t="wPilih">Pilih berkas</span></label>
 <div class="privasi"><i></i><span data-t="wPriv">Diproses di browser Anda. Berkas tidak dikirim ke mana pun.</span></div>
+<details class="wa" id="wa"><summary><span data-t="waJ"></span><em>▾</em></summary><div><h2>Android</h2><ol><li data-t="waA1"></li><li data-t="waA2"></li><li><span data-t="waA3"></span><bdi>Android › media › com.whatsapp › WhatsApp › Media › WhatsApp Documents<small>WhatsApp Business: Android › media › com.whatsapp.w4b › WhatsApp Business › Media › WhatsApp Business Documents</small></bdi></li></ol><h2>iPhone</h2><ol><li data-t="waI1"></li><li data-t="waI2"></li><li data-t="waI3"></li></ol><p data-t="waN"></p></div></details>
 <div id="maju" hidden role="status" style="margin:0 0 18px;font:600 12.5px IN;color:var(--redup);text-align:center"><div style="height:6px;border-radius:9px;background:var(--bata);width:0;margin-bottom:8px"></div><span></span></div><section id="hasil" hidden><div id="pkSegel" class="pkSegel"><span></span></div><b id="pkJudul"></b><p id="pkIsi" class="pkIsi"></p><div id="pkMeta" class="pkMeta"></div><div class="pkSaran"><i data-t="vfLblSaran"></i><span id="pkSaran"></span></div><button id="pkBukti" class="pkBukti" aria-expanded="false"><span></span><em>▾</em></button><div id="pkDetail" class="pkDetail" hidden><dl id="pkRinci"></dl><p id="pkKapan" class="mini"></p></div><p class="mini" data-t="chkTipWa"></p><button class="lagi" id="lagi" data-t="chkAgain">Periksa lagi</button></section>
 <footer><span data-t="wFoot">Hasil terbaik untuk berkas asli yang dikirim sebagai dokumen/berkas, bukan lewat foto biasa WhatsApp/Telegram.</span><br><a href="../">Datria GPS Camera</a></footer>
 </main>
-<script src="teks.js?v=20261213e"></script><script src="teks-vf.js?v=20261213e"></script><script src="teks-bahasa.js?v=20261213e"></script><script src="teks-video.js?v=20261225b"></script><script src="akar.js?v=20261214b"></script><script src="periksa.js?v=20261225b"></script><script src="web.js?v=20261225b"></script></body></html>
+<script src="teks.js?v=20261213e"></script><script src="teks-vf.js?v=20261213e"></script><script src="teks-bahasa.js?v=20261213e"></script><script src="teks-video.js?v=20261225b"></script><script src="teks-wa.js?v=20261225c"></script><script src="akar.js?v=20261214b"></script><script src="periksa.js?v=20261225b"></script><script src="web.js?v=20261225c"></script></body></html>

@@ -4,8 +4,10 @@ const $=id=>document.getElementById(id),B=window.BHS_VERIF;
 for(const l in (window.BHS_VF_EKSTRA||{}))B[l]=Object.assign({},B.en,window.BHS_VF_EKSTRA[l],(window.BHS_WEB_EKSTRA||{})[l]);
 // teks video dan layar foto/video: sama dengan aplikasi (salinan www/bhs/video.js)
 for(const l in (window.BHS_VIDEO||{}))B[l]=Object.assign({},B[l]||B.en,window.BHS_VIDEO[l]);
+// petunjuk berkas dari WhatsApp (teks-wa.js)
+for(const l in (window.BHS_WA||{}))B[l]=Object.assign({},B[l]||B.en,window.BHS_WA[l]);
 const NLF=(navigator.language||'en').toLowerCase(),NL0=NLF.split(/[-_]/)[0],NL=(NL0==='zh'&&/hant|[-_](tw|hk|mo)\b/.test(NLF))?'zht':NL0,bhs=B[NL==='in'?'id':NL]?(NL==='in'?'id':NL):'en',t=k=>(B[bhs][k]!==undefined?B[bhs][k]:(B.en[k]!==undefined?B.en[k]:k));
-document.documentElement.lang=bhs==='zht'?'zh-Hant':bhs;document.title=t('chkTitle')+' · Datria GPS Camera';document.documentElement.dir=bhs==='ar'?'rtl':'ltr';document.querySelectorAll('[data-t]').forEach(e=>e.textContent=t(e.dataset.t));
+document.documentElement.lang=bhs==='zht'?'zh-Hant':bhs;document.title=t('chkTitle')+' · Datria GPS Camera';document.documentElement.dir=bhs==='ar'?'rtl':'ltr';document.querySelectorAll('[data-t]').forEach(e=>e.textContent=t(e.dataset.t).replace('{p}',t('wPilih')));
 const WARNA={asli:'#3f8f5f',diubah:'#c0392b',sah:'#c98a1b',tanpa:'#8a7f74',rusak:'#8a7f74'};
 const IKON={asli:'<path d="M5 12.5l4.5 4.5L19 7.5"/>',diubah:'<path d="M6.5 6.5l11 11M17.5 6.5l-11 11"/>',sah:'<path d="M12 6.5v7M12 17.4v.1"/>',tanpa:'<path d="M6.5 12h11"/>',rusak:'<path d="M9.5 9.2c0-1.5 1-2.4 2.5-2.4s2.5.9 2.5 2.2c0 2-2.5 2.1-2.5 4.2M12 17.3v.1"/>'};
 function tampil(st,r){r=r||{};const L=$('hasil');if(!WARNA[st])st='rusak';L.style.setProperty('--sc',WARNA[st]);
@@ -36,7 +38,8 @@ function tampil(st,r){r=r||{};const L=$('hasil');if(!WARNA[st])st='rusak';L.styl
 window.tampilHasil=tampil;
 let giliran=0;// berkas baru dipilih saat yang lama masih diperiksa: hasil lama diabaikan
 async function proses(f){if(!f)return;let r,vid=false;const no=++giliran;$('hasil').hidden=true;$('maju').hidden=true;
-  try{const kepala=new Uint8Array(await f.slice(0,12).arrayBuffer());vid=String.fromCharCode(...kepala.subarray(4,8))==='ftyp'}catch(e){tampil('rusak',{});return}
+  try{const kepala=new Uint8Array(await f.slice(0,12).arrayBuffer());vid=String.fromCharCode(...kepala.subarray(4,8))==='ftyp';
+    if(vid&&/^(he|avi|mif)|^msf1/.test(String.fromCharCode(...kepala.subarray(8,12)))){tampil('rusak',{});return}/* foto HEIC/AVIF juga berawalan ftyp, tetapi bukan video */}catch(e){tampil('rusak',{});return}
   if(!vid&&f.size>40*1048576){// batas 40 MB untuk foto agar tab tidak kehabisan memori; video dibaca per 4 MB
     try{tampil('rusak',{})}catch(e){}return}
   const o={akar:window.AKAR_GOOGLE,digestSah:window.DIGEST_RESMI};
